@@ -11,7 +11,7 @@
 }
 
 .analyze-full-report__score-text {
-  color: var(--gin-color-text-light, #545560);
+  color: var(--gin-color-text-light, var(--admin-color-text-soft, #545560));
 }
 
 /* Stats strip */
@@ -20,7 +20,7 @@
   gap: var(--gin-spacing-l, 1.25em);
   padding: var(--gin-spacing-xs, 0.5em) 0;
   margin-bottom: var(--gin-spacing-m, 1em);
-  color: var(--gin-color-text-light, #545560);
+  color: var(--gin-color-text-light, var(--admin-color-text-soft, #545560));
 }
 
 .analyze-full-report__stat {
@@ -37,15 +37,15 @@
 }
 
 .analyze-full-report__stat--pass .analyze-full-report__stat-dot {
-  background: var(--gin-color-green, #058260);
+  background: var(--gin-color-green, var(--admin-color-success, #058260));
 }
 
 .analyze-full-report__stat--partial .analyze-full-report__stat-dot {
-  background: var(--gin-color-warning, #d8b234);
+  background: var(--gin-color-warning, var(--admin-color-warning, #d8b234));
 }
 
 .analyze-full-report__stat--fail .analyze-full-report__stat-dot {
-  background: var(--gin-color-danger, #cc3d3d);
+  background: var(--gin-color-danger, var(--admin-color-error, #cc3d3d));
 }
 
 /* Severity sections */
@@ -82,18 +82,18 @@
 }
 
 .analyze-full-report__section--fail > summary {
-  background: var(--gin-status-danger-bg, rgba(222, 117, 96, 0.15));
-  color: var(--gin-status-danger-text, #cc3d3d);
+  background: var(--gin-status-danger-bg, var(--admin-color-bg-error, rgba(222, 117, 96, 0.15)));
+  color: var(--gin-status-danger-text, var(--admin-color-text-error, #cc3d3d));
 }
 
 .analyze-full-report__section--partial > summary {
-  background: var(--gin-status-warning-bg, rgba(226, 151, 0, 0.15));
-  color: var(--gin-status-warning-text, #826b1f);
+  background: var(--gin-status-warning-bg, var(--admin-color-bg-warning, rgba(226, 151, 0, 0.15)));
+  color: var(--gin-status-warning-text, var(--admin-color-text-warning, #826b1f));
 }
 
 .analyze-full-report__section--pass > summary {
-  background: var(--gin-status-success-bg, #26a76930);
-  color: var(--gin-status-success-text, #1d6844);
+  background: var(--gin-status-success-bg, var(--admin-color-bg-success, #26a76930));
+  color: var(--gin-status-success-text, var(--admin-color-text-success, #1d6844));
 }
 
 /* Check items: grid rows, clean lines */
@@ -102,7 +102,7 @@
   grid-template-columns: 1.2em 1fr auto;
   column-gap: var(--gin-spacing-xs, 0.5em);
   padding: var(--gin-spacing-xs, 0.5em) var(--gin-spacing-s, 0.75em);
-  border-bottom: 1px solid var(--gin-border-color-secondary, rgba(0, 0, 0, 0.08));
+  border-bottom: 1px solid var(--gin-border-color-secondary, var(--admin-color-border-soft, rgba(0, 0, 0, 0.08)));
 }
 
 .analyze-check:last-child {
@@ -121,15 +121,15 @@
 }
 
 .analyze-check__icon--pass {
-  color: var(--gin-color-green, #058260);
+  color: var(--gin-color-green, var(--admin-color-success, #058260));
 }
 
 .analyze-check__icon--partial {
-  color: var(--gin-color-warning, #d8b234);
+  color: var(--gin-color-warning, var(--admin-color-warning, #d8b234));
 }
 
 .analyze-check__icon--fail {
-  color: var(--gin-color-danger, #cc3d3d);
+  color: var(--gin-color-danger, var(--admin-color-error, #cc3d3d));
 }
 
 .analyze-check__name {
@@ -141,7 +141,7 @@
 .analyze-check__score {
   grid-column: 3;
   grid-row: 1;
-  color: var(--gin-color-text-light, #545560);
+  color: var(--gin-color-text-light, var(--admin-color-text-soft, #545560));
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   text-align: end;
@@ -149,12 +149,12 @@
 
 .analyze-check__diagnosis {
   grid-column: 2 / -1;
-  color: var(--gin-color-text-light, #545560);
+  color: var(--gin-color-text-light, var(--admin-color-text-soft, #545560));
 }
 
 .analyze-check__why {
   grid-column: 2 / -1;
-  color: var(--gin-color-text-light, #545560);
+  color: var(--gin-color-text-light, var(--admin-color-text-soft, #545560));
   font-style: italic;
 }
 
@@ -162,14 +162,14 @@
   grid-column: 2 / -1;
   padding: var(--gin-spacing-xxs, 0.25em) var(--gin-spacing-xs, 0.5em);
   margin-top: var(--gin-spacing-xxs, 0.25em);
-  background: var(--gin-bg-layer2, #edeff5);
+  background: var(--gin-bg-layer2, var(--admin-color-bg-item, #edeff5));
   border-radius: var(--gin-border-xxs, 0.125rem);
-  border-inline-start: 3px solid var(--gin-color-primary, #003cc5);
+  border-inline-start: 3px solid var(--gin-color-primary, var(--admin-color-primary, #003cc5));
 }
 
 .analyze-check__data {
   grid-column: 2 / -1;
-  color: var(--gin-color-text-light, #545560);
+  color: var(--gin-color-text-light, var(--admin-color-text-soft, #545560));
   font-variant-numeric: tabular-nums;
 }
 
