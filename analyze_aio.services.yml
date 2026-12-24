@@ -1,7 +1,7 @@
 services:
   analyze_aio.storage:
     class: Drupal\analyze_aio\Service\AioStorageService
-    arguments: ['@database', '@config.factory', '@datetime.time']
+    arguments: ['@database', '@datetime.time']
 
   analyze_aio.content_inspector:
     class: Drupal\analyze_aio\Service\ContentInspectorService
@@ -10,3 +10,14 @@ services:
   logger.channel.analyze_aio:
     parent: logger.channel_base
     arguments: ['analyze_aio']
+
+  Drupal\analyze_aio\Hook\AnalyzeAioHooks:
+    class: Drupal\analyze_aio\Hook\AnalyzeAioHooks
+    autowire: true
+    arguments:
+      - '@analyze_aio.storage'
+      - '@current_user'
+
+  Drupal\analyze_aio\Hook\AnalyzeAioViewsHooks:
+    class: Drupal\analyze_aio\Hook\AnalyzeAioViewsHooks
+    autowire: true

@@ -19,10 +19,10 @@ final class ContentInspectorService {
   use DependencySerializationTrait;
 
   public function __construct(
-    private readonly EntityTypeManagerInterface $entityTypeManager,
-    private readonly RendererInterface $renderer,
-    private readonly ConfigFactoryInterface $configFactory,
-    private readonly RequestStack $requestStack,
+    protected readonly EntityTypeManagerInterface $entityTypeManager,
+    protected readonly RendererInterface $renderer,
+    protected readonly ConfigFactoryInterface $configFactory,
+    protected readonly RequestStack $requestStack,
   ) {}
 
   /**
@@ -88,7 +88,7 @@ final class ContentInspectorService {
   private function checkHeadingHierarchy(\DOMDocument $doc, EntityInterface $entity): array {
     $headings = [];
 
-    $entity_label = trim((string) $entity->label());
+    $entity_label = trim((string) $entity->label(), " \n\r\t\v\0");
     if (!empty($entity_label)) {
       $headings[] = ['level' => 1, 'text' => $entity_label];
     }
@@ -98,7 +98,7 @@ final class ContentInspectorService {
       foreach ($elements as $el) {
         $headings[] = [
           'level' => $level,
-          'text' => trim($el->textContent),
+          'text' => trim($el->textContent, " \n\r\t\v\0"),
         ];
       }
     }
@@ -179,7 +179,7 @@ final class ContentInspectorService {
 
     foreach ($scripts as $script) {
       if ($script->getAttribute('type') === 'application/ld+json') {
-        $content = trim($script->textContent);
+        $content = trim($script->textContent, " \n\r\t\v\0");
         $decoded = json_decode($content, TRUE);
         if ($decoded !== NULL) {
           $json_ld_items[] = $decoded;
@@ -210,7 +210,18 @@ final class ContentInspectorService {
     }
     $details['schemas_found'] = $types;
 
-    $content_types = ['Article', 'BlogPosting', 'NewsArticle', 'HowTo', 'Product', 'Recipe', 'Review', 'Report', 'TechArticle', 'ScholarlyArticle'];
+    $content_types = [
+      'Article',
+      'BlogPosting',
+      'NewsArticle',
+      'HowTo',
+      'Product',
+      'Recipe',
+      'Review',
+      'Report',
+      'TechArticle',
+      'ScholarlyArticle',
+    ];
     $has_content_type = FALSE;
     foreach ($types as $type) {
       $flat_types = is_array($type) ? $type : [$type];
@@ -269,7 +280,7 @@ final class ContentInspectorService {
       'issues' => [],
     ];
 
-    $has_title = !empty(trim((string) $entity->label()));
+    $has_title = !empty(trim((string) $entity->label(), " \n\r\t\v\0"));
     if ($has_title) {
       $score++;
       $details['present'][] = 'title';
@@ -345,7 +356,21 @@ final class ContentInspectorService {
   private function checkSemanticHtml(\DOMDocument $doc): array {
     $score = 0;
     $max = 3;
-    $semantic_tags = ['article', 'section', 'nav', 'aside', 'figure', 'figcaption', 'main', 'header', 'footer', 'time', 'mark', 'details', 'summary'];
+    $semantic_tags = [
+      'article',
+      'section',
+      'nav',
+      'aside',
+      'figure',
+      'figcaption',
+      'main',
+      'header',
+      'footer',
+      'time',
+      'mark',
+      'details',
+      'summary',
+    ];
 
     $found = [];
     foreach ($semantic_tags as $tag) {
@@ -412,7 +437,7 @@ final class ContentInspectorService {
     $scripts = $doc->getElementsByTagName('script');
     foreach ($scripts as $script) {
       if ($script->getAttribute('type') === 'application/ld+json') {
-        $content = trim($script->textContent);
+        $content = trim($script->textContent, " \n\r\t\v\0");
         if (str_contains($content, '"FAQPage"') || str_contains($content, '"QAPage"')) {
           $details['faq_schema'] = TRUE;
           $score++;
@@ -436,7 +461,7 @@ final class ContentInspectorService {
     for ($level = 2; $level <= 4; $level++) {
       $elements = $doc->getElementsByTagName('h' . $level);
       foreach ($elements as $el) {
-        if (str_contains(trim($el->textContent), '?')) {
+        if (str_contains(trim($el->textContent, " \n\r\t\v\0"), '?')) {
           $faq_patterns++;
         }
       }
@@ -549,7 +574,7 @@ final class ContentInspectorService {
     $text = strip_tags($html);
     $text = str_replace('&nbsp;', ' ', $text);
     $text = preg_replace('/\s+/', ' ', $text) ?? '';
-    return trim($text);
+    return trim($text, " \n\r\t\v\0");
   }
 
   /**
